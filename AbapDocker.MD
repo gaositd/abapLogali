@@ -53,6 +53,7 @@ La documentación del trial de Docker presenta esta solución como un entorno pa
 
 ### Diferencias entre el trial local y SAP BTP
 
+|-----------------------------|-------------------------------------|---------------------------------------------------------|
 | Característica              | Trial local en Docker               | ABAP Environment en SAP BTP                             |
 |-----------------------------|-------------------------------------|---------------------------------------------------------|
 | Tipo de conexión en Eclipse | ABAP Project                        | ABAP Cloud Project                                      |
@@ -61,6 +62,7 @@ La documentación del trial de Docker presenta esta solución como un entorno pa
 | Base de datos               | SAP HANA del entorno local          | Base de datos administrada por el servicio              |
 | Desarrollo ABAP             | Sí, según las capacidades del trial | Sí, según las capacidades de la instancia               |
 | Despliegue en BTP           | No automáticamente                  | Dentro de las capacidades y autorizaciones del servicio |
+|-----------------------------|-------------------------------------|---------------------------------------------------------|
 
 Con el trial podrás practicar tecnologías como **ABAP, Core Data Services (CDS) y RESTful ABAP Programming Model (RAP)**, dentro de las funcionalidades disponibles en esta versión.
 
@@ -130,12 +132,14 @@ SAP HANA necesita recursos suficientes para funcionar correctamente. Antes de co
 
 Como referencia, la documentación utilizada para esta instalación indica los siguientes valores:
 
+|---------------------|-----------------------|
 | Recurso             | Referencia            |
 |---------------------|-----------------------|
 | CPU                 | 4 núcleos como mínimo |
 | Memoria RAM         | 16 GB como mínimo     |
 | Memoria recomendada | 32 GB                 |
 | Espacio en disco    | 150 GB                |
+|---------------------|-----------------------|
 
 Los requisitos reales pueden variar según la versión del trial, la configuración de Docker y la carga de trabajo.
 
@@ -278,6 +282,7 @@ ss -lnt | grep -E ':(3200|3300|50000|50001)\\b'
 
 ### 5.2. Puertos relevantes del entorno
 
+|---------|-----------------------------------------------|
 | Puerto  | Uso                                           |
 |---------|-----------------------------------------------|
 | `3200`  | SAP GUI, instancia `00`                       |
@@ -286,6 +291,7 @@ ss -lnt | grep -E ':(3200|3300|50000|50001)\\b'
 | `30213` | SAP HANA MDC                                  |
 | `50000` | HTTP de AS ABAP; principal para comprobar ADT |
 | `50001` | HTTPS de AS ABAP                              |
+|---------|-----------------------------------------------|
 
 Para conectar Eclipse con el servidor ABAP local no necesitas iniciar SAP Cloud Connector ni establecer una conexión directa con HANA.
 
@@ -363,12 +369,14 @@ No selecciones un proyecto de HANA ni cambies al asistente `ABAP Cloud Project`.
 
 Completa los campos con los siguientes valores:
 
+|--------------------|-----------------------------|
 | Campo              | Valor                       |
 |--------------------|-----------------------------|
 | System ID          | `A4H`                       |
 | Connection Type    | `Custom Application Server` |
 | Application Server | `vhcala4hci`                |
 | Instance Number    | `00`                        |
+|--------------------|-----------------------------|
 
 Comprueba que el nombre del servidor esté escrito exactamente como aparece en la tabla.
 
@@ -388,11 +396,13 @@ Cuando hayas revisado los datos, pulsa **Next**.
 
 En la pantalla de inicio de sesión, introduce los siguientes valores correspondientes al trial local de 2025:
 
+|----------|-------------------|
 | Campo    | Valor             |
 |----------|-------------------|
 | Client   | `001`             |
 | User     | `DEVELOPER`       |
 | Password | `ABAPtr2025#SP00` |
+|----------|-------------------|
 
 El cliente `001` es el indicado para el desarrollo en este entorno. El cliente `000` se reserva para determinadas tareas administrativas.
 
@@ -635,6 +645,8 @@ docker run --stop-timeout 3600 -it  --name a4h  --hostname vhcala4hci  --sysctl 
 
 ### 11.1. ¿Qué hace este comando?
 
+
+|-----------------------------------------|------------------------------------------------------------|
 | Parámetro                               | Función                                                    |
 |-----------------------------------------|------------------------------------------------------------|
 | `--name a4h`                            | Asigna el nombre `a4h` al contenedor                       |
@@ -645,6 +657,7 @@ docker run --stop-timeout 3600 -it  --name a4h  --hostname vhcala4hci  --sysctl 
 | `-p 127.0.0.1:PUERTO:PUERTO`            | Publica el puerto en la interfaz local del equipo          |
 | `sapse/abap-cloud-developer-trial:2025` | Especifica la imagen del trial                             |
 | `-agree-to-sap-license`                 | Acepta la licencia mediante el parámetro indicado          |
+|-----------------------------------------|------------------------------------------------------------|
 
 Los puertos se publican en `127.0.0.1` para evitar exponerlos directamente en las interfaces de red externas del equipo anfitrión.
 

@@ -1,11 +1,3 @@
-Aquí tienes el documento en **Markdown (MD)**, con una estructura más clara, un tono agradable y profesional, explicaciones fluidas y bloques de código listos para copiar y ejecutar.
-
-He mantenido el contenido técnico, organizado los pasos para facilitar el seguimiento y añadido advertencias visuales donde conviene tener especial cuidado. También he preparado el documento para que puedas guardarlo directamente como un archivo `.md` y visualizarlo en Visual Studio Code, GitHub, Obsidian o cualquier editor compatible con Markdown.
-
-### Código Markdown del documento
-
-Guarda el siguiente contenido con el nombre `tutorial-eclipse-adt-abap-cloud-trial.md`.
-
 ```
 # 🚀 Tutorial: conectar Eclipse ADT al ABAP Cloud Developer Trial en Ubuntu
 
